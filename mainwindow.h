@@ -35,6 +35,7 @@ public:
     QString             mSourceDir;
     QString             mPaletteDir;
     QString             mPrefix;
+    QColor              mBackgroundColour;
     QList<CPalette>     mPaletteList;
     QVector<int>        mPaletteCount;
     int                 mNumCols;

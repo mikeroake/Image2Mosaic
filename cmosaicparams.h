@@ -2,6 +2,7 @@
 #define CMOSAICPARAMS_H
 
 #include <QDebug>
+#include <QColor>
 
 typedef enum { none, rgb, hsv, greyscale, hybrid } algorithm;
 
@@ -13,6 +14,7 @@ const QString PALETTESIZE = "Palette size";
 const int NUM_SIZES = 9;
 const int SIZE_EQ_SOURCE = 1024;
 const int MAX_SIZE[NUM_SIZES] = {16, 32, 48, 64, 96, 128, 192, 256, SIZE_EQ_SOURCE };
+const QColor DEFAULT_BACKGROUND_COLOUR = QColor(150, 150, 150);
 
 class CMosaicParams
 {
@@ -31,6 +33,7 @@ public:
     void        setAlgorithm(int index);
     void        setMaxSize(int index);
     void        setTileType(int index);
+    void        setBackgroundColour(QColor colour);
 
     int         getBrightness();
     int         getContrast();
@@ -44,6 +47,7 @@ public:
     algorithm   getAlgorithm();
     int         getMaxSize();
     tile        getTileType();
+    QColor      getBackgroundColour();
 
 private:
     int         mBrightness = 50;
@@ -57,6 +61,7 @@ private:
     algorithm   mAlgorithm;
     int         mMaxSize;
     tile        mTileType;
+    QColor      mBackgroundColour = DEFAULT_BACKGROUND_COLOUR;
 };
 
 #endif // CMOSAICPARAMS_H

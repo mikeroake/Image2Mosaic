@@ -147,3 +147,15 @@ CMosaicParams::getTileType()
 
 
 
+
+void
+CMosaicParams::setBackgroundColour(QColor colour)
+{
+    mBackgroundColour = colour;
+}
+
+QColor
+CMosaicParams::getBackgroundColour()
+{
+    return mBackgroundColour;
+}

@@ -578,7 +578,7 @@ QImage  tileImage;
     // render background of circular tile
     if(mpParams->getTileType() == circle)
     {
-        background.setRgb(150, 150, 150);
+        background = mpParams->getBackgroundColour();
         for(x = 0; x < 20; x++)
         {
             for(y = 0; y < 20; y++)

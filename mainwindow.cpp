@@ -199,6 +199,12 @@ MainWindow::loadSettings()
     mSourceDir = settings.value("sourceDir",DEFAULT_DIR).toString();
     mPaletteDir = settings.value("paletteDir",DEFAULT_DIR).toString();
     mPrefix = settings.value("prefix",DEFAULT_PREFIX).toString();
+    mBackgroundColour = settings.value("backgroundColour",DEFAULT_BACKGROUND_COLOUR).value<QColor>();
+    if( !mBackgroundColour.isValid() )
+    {
+        mBackgroundColour = DEFAULT_BACKGROUND_COLOUR;
+    }
+    mParams.setBackgroundColour(mBackgroundColour);
     settings.endGroup();
 }
 
@@ -210,6 +216,7 @@ MainWindow::saveSettings()
     settings.setValue("sourceDir", this->mSourceDir);
     settings.setValue("paletteDir", this->mPaletteDir);
     settings.setValue("prefix", this->mPrefix);
+    settings.setValue("backgroundColour", this->mBackgroundColour);
     settings.endGroup();
 }
 
@@ -693,13 +700,25 @@ void MainWindow::on_actionPreferences_2_triggered()
 {
     PreferencesDialog preferencesDialog;
     preferencesDialog.setModal(true);
-    preferencesDialog.showPreferences(mSourceDir,mPaletteDir,mPrefix);
+    preferencesDialog.showPreferences(mSourceDir,mPaletteDir,mPrefix,mBackgroundColour);
 
     if( preferencesDialog.exec() == QDialog::Accepted)
     {
         mSourceDir = preferencesDialog.getSourceDir();
         mPaletteDir = preferencesDialog.getPaletteDir();
         mPrefix = preferencesDialog.getPrefix();
+
+        // a new background colour only affects round tiles, so re-enable Render for them
+        QColor newColour = preferencesDialog.getBackgroundColour();
+        if( newColour != mBackgroundColour )
+        {
+            mBackgroundColour = newColour;
+            mParams.setBackgroundColour(mBackgroundColour);
+            if( mParams.getTileType() == circle )
+            {
+                resetRender();
+            }
+        }
         saveSettings();
     }
 }
