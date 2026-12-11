@@ -72,3 +72,8 @@ void QSliderPlus::on_slider_sliderMoved(int position)
     emit valueChanged( position );
 }
 
+float
+QSliderPlus::getValue()
+{
+    return mValue;
+}

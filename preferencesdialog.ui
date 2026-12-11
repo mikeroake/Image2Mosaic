@@ -84,7 +84,7 @@
     <string>Mosaic File Prefix</string>
    </property>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="sourceDirRow">
    <property name="geometry">
     <rect>
      <x>30</x>
@@ -113,7 +113,7 @@
     </item>
    </layout>
   </widget>
-  <widget class="QWidget" name="">
+  <widget class="QWidget" name="paletteDirRow">
    <property name="geometry">
     <rect>
      <x>30</x>

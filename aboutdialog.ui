@@ -48,7 +48,7 @@
     <string/>
    </property>
   </widget>
-  <widget class="QWidget" name="layoutWidget">
+  <widget class="QWidget" name="copyrightRow">
    <property name="geometry">
     <rect>
      <x>151</x>
@@ -80,7 +80,7 @@
     </item>
    </layout>
   </widget>
-  <widget class="QWidget" name="layoutWidget">
+  <widget class="QWidget" name="titleRow">
    <property name="geometry">
     <rect>
      <x>151</x>

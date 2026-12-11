@@ -20,6 +20,7 @@ public:
     void setValue( int position );
     void setTitle( QString title );
     void enable( bool state);
+    float getValue();
 
 signals:
     void valueChanged( int newPosition );

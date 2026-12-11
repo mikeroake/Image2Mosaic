@@ -1,8 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
-#include <exiv2/exiv2.hpp>
-
 #include <QFile>
 #include <QString>
 #include <QFileDialog>
@@ -10,6 +8,7 @@
 #include <QSettings>
 #include "aboutdialog.h"
 #include "preferencesdialog.h"
+#include "cmetadata.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -289,34 +288,25 @@ void MainWindow::on_actionSave_Mosaic_triggered()
         QString mosaicFile = QFileDialog::getSaveFileName(this,"Save Mosaic File",defaultFile,filters);
         if (!mosaicFile.isNull())
         {
-            mMosaicImage.save( mosaicFile,"JPG", 100);
-
-            // open with Exiv2 to add metadata
-            try
+            // file type follows the extension chosen; JPEG if none given
+            QString suffix = QFileInfo(mosaicFile).suffix().toLower();
+            if( suffix != "png" && suffix != "jpg" && suffix != "jpeg" )
             {
-                // Convert QString to std::string for Exiv2 compatibility
-                std::string stdPath = mosaicFile.toStdString();
-
-                auto exivImage = Exiv2::ImageFactory::open(stdPath);
-                exivImage->readMetadata();
-
-                Exiv2::ExifData &exifData = exivImage->exifData();
-
-                // Set your custom info
-                exifData["Exif.Image.Artist"] = "image2mosaic";
-                exifData["Exif.Photo.UserComment"] = "Custom data added in 2026";
-
-                exivImage->setExifData(exifData);
-                exivImage->writeMetadata();
-
-                qDebug() << "Metadata saved successfully.";
-            }
-            catch (Exiv2::Error& e)
-            {
-                // Exiv2 uses exceptions for error handling
-                qDebug() << "Exiv2 Error:" << e.what();
+                mosaicFile += ".jpg";
             }
 
+            // record render settings in the image file
+            CMetadata metadata;
+            metadata.add( "Brightness", QString("%1 (slider %2)")
+                          .arg(ui->brightSlider->getValue(), 0, 'f', 2).arg(mParams.getBrightness()) );
+            metadata.add( "Contrast", QString("%1 (slider %2)")
+                          .arg(ui->contrastSlider->getValue(), 0, 'f', 2).arg(mParams.getContrast()) );
+
+            QString errorText;
+            if( !metadata.saveImage( mMosaicImage, mosaicFile, &errorText ) )
+            {
+                QMessageBox::warning(this, "Save Mosaic", "Failed to save " + mosaicFile + "\n" + errorText);
+            }
         }        
     }
     else
